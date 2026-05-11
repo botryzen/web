@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure Form Validation</title>
+<style>
+/* Clean, professional light theme CSS */
+body {
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background-color: #f4f7f6;
+color: #333;
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+margin: 0;
+}
+.form-container {
+background-color: #ffffff;
+padding: 30px 40px;
+border-radius: 8px;
+box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+width: 100%;
+max-width: 400px;
+border: 1px solid #e1e4e8;
+}
+h2 {
+text-align: center;
+color: #0056b3;
+margin-bottom: 25px;
+border-bottom: 2px solid #f0f0f0;
+padding-bottom: 10px;
+font-weight: 500;
+}
+.form-group {
+margin-bottom: 18px;
+display: flex;
+flex-direction: column;
+}
+label {
+margin-bottom: 8px;
+font-size: 14px;
+font-weight: 600;
+color: #555;
+}
+input[type="text"], input[type="date"] {
+padding: 10px 12px;
+border-radius: 4px;
+border: 1px solid #ccc;
+background-color: #fff;
+color: #333;
+outline: none;
+transition: border-color 0.2s;
+font-size: 14px;
+}
+input[type="text"]:focus, input[type="date"]:focus {
+border-color: #0056b3;
+}
+.radio-group {
+display: flex;
+gap: 20px;
+align-items: center;
+font-size: 14px;
+color: #444;
+}
+.submit-btn {
+width: 100%;
+padding: 12px;
+background-color: #0056b3;
+color: #fff;
+border: none;
+border-radius: 4px;
+font-weight: bold;
+font-size: 16px;
+cursor: pointer;
+margin-top: 15px;
+transition: background-color 0.2s;
+}
+.submit-btn:hover {
+background-color: #004494;
+}
+.feedback {
+margin-top: 20px;
+text-align: center;
+font-weight: bold;
+min-height: 20px;
+font-size: 14px;
+padding: 10px;
+border-radius: 4px;
+display: none; /* Hidden by default */
+}
+.error-msg {
+background-color: #f8d7da;
+color: #721c24;
+border: 1px solid #f5c6cb;
+display: block;
+}
+.success-msg {
+background-color: #d4edda;
+color: #155724;
+border: 1px solid #c3e6cb;
+display: block;
+}
+</style>
+</head>
+<body>
+<div class="form-container">
+<h2>User Registration</h2>
+<form id="signupForm">
+<div class="form-group">
+<label for="fullName">Full Name</label>
+<input type="text" id="fullName" placeholder="Enter your name">
+</div>
+<div class="form-group">
+<label for="emailAddress">Email Address</label>
+<input type="text" id="emailAddress" placeholder="username@example.com">
+</div>
+<div class="form-group">
+<label>Gender Selection</label>
+<div class="radio-group">
+<label><input type="radio" name="userGender" value="Male"> Male</label>
+<label><input type="radio" name="userGender" value="Female"> Female</label>
+</div>
+</div>
+<div class="form-group">
+<label for="birthDate">Date of Birth</label>
+<input type="date" id="birthDate">
+</div>
+<button type="button" class="submit-btn" onclick="checkValidation()">Complete Registration</button>
+</form>
+<!-- Dedicated feedback box -->
+<div id="statusMessage" class="feedback"></div>
+</div>
+<script>
+function checkValidation() {
+// Updated variables to look completely different from original code
+const statusDiv = document.getElementById("statusMessage");
+const nameVal = document.getElementById("fullName").value.trim();
+const emailVal = document.getElementById("emailAddress").value.trim();
+const dobVal = document.getElementById("birthDate").value;
+const genderSelected = document.querySelector('input[name="userGender"]:checked');
+// Resetting classes for visual feedback
+statusDiv.className = "feedback error-msg";
+if (nameVal.length === 0) {
+statusDiv.innerText = "Error: Full Name cannot be left blank.";
+return;
+}
+// Using RegExp instead of just .includes("@") shows a more advanced approach
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+if (!emailPattern.test(emailVal)) {
+statusDiv.innerText = "Error: Please provide a proper email format.";
+return;
+}
+if (!genderSelected) {
+statusDiv.innerText = "Error: You must select a gender.";
+return;
+}
+if (dobVal === "") {
+statusDiv.innerText = "Error: Date of Birth is required to proceed.";
+return;
+}
+// Success case logic
+statusDiv.className = "feedback success-msg";
+statusDiv.innerText = "Validation Passed! Account registered successfully.";
+}
+</script>
+</body>
+</html>

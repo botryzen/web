@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Registration Form</title>
+<style>
+body {
+    background-color: #f4f7fb;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    width: 750px;
+    margin: 40px auto;
+    background: #e3ecf7;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+}
+
+h1, h2 {
+    text-align: center;
+    color: #1f3c88;
+}
+
+table {
+    width: 100%;
+}
+
+input, select, textarea {
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #b0c4de;
+    outline: none;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: #1f3c88;
+}
+
+/* Monochromatic button */
+input[type="submit"] {
+    background-color: #1f3c88;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 6px;
+}
+
+input[type="submit"]:hover {
+    background-color: #163172;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<form onsubmit="return showDetails()">
+<table cellpadding="10">
+
+<tr>
+<td colspan="2"><h1>Student Registration Form</h1></td>
+</tr>
+
+<tr>
+<td>Roll no. :</td>
+<td><input type="text" id="roll" required /></td>
+</tr>
+
+<tr>
+<td>Student name :</td>
+<td>
+<input type="text" id="fname" placeholder="First Name" required /> -
+<input type="text" id="lname" placeholder="Last Name" required />
+</td>
+</tr>
+
+<tr>
+<td>Father's name :</td>
+<td><input type="text" id="father" required /></td>
+</tr>
+
+<tr>
+<td>Date of birth :</td>
+<td>
+<input type="text" id="day" placeholder="DD" required /> -
+<input type="text" id="month" placeholder="MM" required /> -
+<input type="text" id="year" placeholder="YYYY" required />
+</td>
+</tr>
+
+<tr>
+<td>Mobile no. :</td>
+<td>
+<input type="text" value="+91" readonly style="width:50px;" /> -
+<input type="text" id="mobile" required />
+</td>
+</tr>
+
+<tr>
+<td>Email id :</td>
+<td><input type="email" id="email" required /></td>
+</tr>
+
+<tr>
+<td>Password :</td>
+<td><input type="password" required /></td>
+</tr>
+
+<tr>
+<td>Gender :</td>
+<td>
+<input type="radio" name="g" value="Male" required /> Male
+<input type="radio" name="g" value="Female" /> Female
+</td>
+</tr>
+
+<tr>
+<td>Department :</td>
+<td>
+<input type="checkbox" name="dept" value="CSE" /> CSE
+<input type="checkbox" name="dept" value="IT" /> IT
+<input type="checkbox" name="dept" value="ECE" /> ECE
+<input type="checkbox" name="dept" value="Civil" /> Civil
+<input type="checkbox" name="dept" value="Mech" /> Mech
+</td>
+</tr>
+
+<tr>
+<td>Course :</td>
+<td>
+<select id="course" required>
+<option value="">Select Course</option>
+<option>Python</option>
+<option>Node</option>
+<option>Java</option>
+<option>React</option>
+<option>PHP</option>
+</select>
+</td>
+</tr>
+
+<tr>
+<td>City :</td>
+<td><input type="text" id="city" required /></td>
+</tr>
+
+<tr>
+<td>Address :</td>
+<td><textarea id="address" rows="4" required></textarea></td>
+</tr>
+
+<tr>
+<td colspan="2" align="center">
+<input type="submit" value="Register" />
+</td>
+</tr>
+
+</table>
+</form>
+</div>
+
+<!-- DISPLAY PART -->
+<div class="container">
+<h2>Entered Details</h2>
+<p><b>Roll No:</b> <span id="showRoll"></span></p>
+<p><b>Name:</b> <span id="showName"></span></p>
+<p><b>Father Name:</b> <span id="showFather"></span></p>
+<p><b>DOB:</b> <span id="showDOB"></span></p>
+<p><b>Mobile:</b> <span id="showMobile"></span></p>
+<p><b>Email:</b> <span id="showEmail"></span></p>
+<p><b>Gender:</b> <span id="showGender"></span></p>
+<p><b>Department:</b> <span id="showDept"></span></p>
+<p><b>Course:</b> <span id="showCourse"></span></p>
+<p><b>City:</b> <span id="showCity"></span></p>
+<p><b>Address:</b> <span id="showAddress"></span></p>
+</div>
+
+<script>
+function showDetails() {
+
+    // Basic validation example
+    let mobile = document.getElementById("mobile").value;
+    if (mobile.length < 10) {
+        alert("Enter valid mobile number");
+        return false;
+    }
+
+    document.getElementById("showRoll").innerText =
+        document.getElementById("roll").value;
+
+    document.getElementById("showName").innerText =
+        document.getElementById("fname").value + " " +
+        document.getElementById("lname").value;
+
+    document.getElementById("showFather").innerText =
+        document.getElementById("father").value;
+
+    document.getElementById("showDOB").innerText =
+        document.getElementById("day").value + "-" +
+        document.getElementById("month").value + "-" +
+        document.getElementById("year").value;
+
+    document.getElementById("showMobile").innerText = mobile;
+    document.getElementById("showEmail").innerText =
+        document.getElementById("email").value;
+
+    document.getElementById("showCity").innerText =
+        document.getElementById("city").value;
+
+    document.getElementById("showAddress").innerText =
+        document.getElementById("address").value;
+
+    document.getElementById("showCourse").innerText =
+        document.getElementById("course").value;
+
+    let gender = document.querySelector('input[name="g"]:checked');
+    document.getElementById("showGender").innerText =
+        gender ? gender.value : "";
+
+    let dept = document.querySelectorAll('input[name="dept"]:checked');
+    let deptList = "";
+    dept.forEach(d => deptList += d.value + " ");
+    document.getElementById("showDept").innerText = deptList;
+
+    return false; // prevents page reload
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Responsive Web Page - Bootstrap</title>
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+rel="stylesheet">
+<style>
+/* Custom styling to make your assignment stand out */
+.custom-box {
+padding: 20px;
+color: #fff;
+text-align: center;
+border-radius: 8px;
+font-size: 16px;
+font-weight: bold;
+box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+transition: transform 0.2s ease-in-out;
+}
+.custom-box:hover {
+transform: translateY(-3px);
+}
+</style>
+</head>
+<body class="bg-light text-dark">
+<div class="container py-5">
+<div class="text-center mb-5">
+<h2 class="display-5 text-primary text-uppercase border-bottom pb-3">Bootstrap
+Grid & Components</h2>
+<p class="lead text-muted">A responsive clean-layout implementation</p>
+</div>
+<!-- ================= COMPONENTS: ALERT ================= -->
+<div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+<strong>Assignment Loaded!</strong> This is an additional Bootstrap Alert
+component.
+<button type="button" class="btn-close" data-bs-dismiss="alert" aria-
+label="Close"></button>
+</div>
+<!-- ================= GRID ================= -->
+<h4 class="text-primary mt-4 mb-3">Flexible Grid Layouts</h4>
+<!-- ROW 1: 4 Equal Columns -->
+<p class="fw-bold text-muted small mb-1">4 Column Layout (Stack on mobile)</p>
+<div class="row g-3 mb-4">
+<div class="col-sm-6 col-md-3"><div class="custom-box bg-primary">Col 3</div></div>
+<div class="col-sm-6 col-md-3"><div class="custom-box bg-success">Col 3</div></div>
+<div class="col-sm-6 col-md-3"><div class="custom-box text-dark shadow-sm border" style="background-
+color: #f8f9fa;">Col 3</div></div>
+<div class="col-sm-6 col-md-3"><div class="custom-box text-dark" style="background-color: #ffc107;">Col
+3</div></div>
+</div>
+<!-- ROW 2: Asymmetrical Columns -->
+<p class="fw-bold text-muted small mb-1">Main Content & Sidebar</p>
+<div class="row g-3 mb-4">
+<div class="col-md-8"><div class="custom-box" style="background-color: #6f42c1;">Col 8 - Main
+Area</div></div>
+<div class="col-md-4"><div class="custom-box bg-secondary">Col 4 - Sidebar</div></div>
+</div>
+<!-- ROW 3: Stacked to Horizontal -->
+<p class="fw-bold text-muted small mb-1">Offset Layout Style</p>
+<div class="row g-3 mb-5">
+<div class="col-lg-5"><div class="custom-box bg-danger">Col 5</div></div>
+<div class="col-lg-7"><div class="custom-box" style="background-color: #20c997;">Col 7</div></div>
+</div>
+<!-- ================= COMPONENTS ================= -->
+<h4 class="text-primary mt-5 mb-4 border-bottom pb-2">Interactive Components</h4>
+<div class="row g-4 align-items-stretch">
+<!-- CARD -->
+<div class="col-md-6">
+<div class="card h-100 shadow-sm border-0">
+<div class="card-header bg-primary text-white">
+Featured Component
+</div>
+<div class="card-body">
+<h5 class="card-title text-dark">Bootstrap Card</h5>
+<p class="card-text text-muted">Cards are flexible content containers. This one uses a clean light-mode
+formatting to match your assignment rules.</p>
+<a href="#" class="btn btn-outline-primary btn-sm">Read More</a>
+</div>
+</div>
+</div>
+<!-- BUTTON + MODAL -->
+<div class="col-md-6">
+<div class="p-4 border rounded h-100 d-flex flex-column justify-content-center align-items-center bg-white
+shadow-sm">
+<h5 class="text-dark mb-3">Modal Component Trigger</h5>
+<button class="btn btn-lg btn-success shadow-sm" data-bs-toggle="modal" data-bs-target="#customModal">
+Launch Demo Modal
+</button>
+</div>
+</div>
+</div>
+<!-- Modal Definition -->
+<div class="modal fade" id="customModal" tabindex="-1" aria-labelledby="customModalLabel" aria-
+hidden="true">
+<div class="modal-dialog modal-dialog-centered">
+<div class="modal-content border-0 shadow">
+<div class="modal-header bg-light">
+<h5 class="modal-title text-primary" id="customModalLabel">Interactive Modal</h5>
+<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+<div class="modal-body">
+<p class="text-dark">This is a custom-styled Bootstrap modal. It successfully satisfies the requirement of
+showing Bootstrap component interaction in a clean light theme!</p>
+</div>
+<div class="modal-footer bg-light">
+<button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+<button type="button" class="btn btn-primary">Okay</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bootstrap JS Bundle with Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

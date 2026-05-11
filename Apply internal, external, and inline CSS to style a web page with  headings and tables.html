@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Tables Assignment</title>
+<!-- External CSS link for Table 3 -->
+<link rel="stylesheet" href="styles.css">
+<!-- Internal CSS for Table 2 -->
+<style>
+.table-internal {
+width: 60%;
+margin: 30px auto;
+border-collapse: collapse;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+.table-internal th, .table-internal td {
+border: 1px solid #4CAF50;
+padding: 12px;
+text-align: center;
+}
+.table-internal th {
+background-color: #4CAF50;
+color: white;
+font-size: 1.1em;
+}
+.table-internal tr:nth-child(even) {
+background-color: #f2f2f2;
+}
+.table-internal tr:hover {
+background-color: #e8f5e9;
+}
+h2 {
+text-align: center;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+color: #333;
+margin-top: 40px;
+}
+</style>
+</head>
+<body style="background-color: #f4f7f6; padding: 20px; margin: 0;"><h2 style="color: #FF5722;">Table 1: Student Branch (Inline CSS)</h2>
+<!-- Table 1 using Inline CSS -->
+<table style="width: 60%; margin: 20px auto; border-collapse: collapse; border: 2px solid
+#FF5722; font-family: Verdana, sans-serif; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+<thead>
+<tr style="background-color: #FF5722; color: white;">
+<th style="padding: 12px; border: 1px solid #FF5722; font-size: 1.1em;">Name</th>
+<th style="padding: 12px; border: 1px solid #FF5722; font-size: 1.1em;">Branch</th>
+</tr>
+</thead>
+<tbody>
+<tr style="background-color: #FFE0B2; color: #E65100; text-align: center;">
+<td style="padding: 12px; border: 1px solid #FFb74D;">tejas</td>
+<td style="padding: 12px; border: 1px solid #FFb74D;">Computer Engineering</td>
+</tr>
+<tr style="background-color: #FFF3E0; color: #E65100; text-align: center;">
+<td style="padding: 12px; border: 1px solid #FFb74D;">vaibhav</td>
+<td style="padding: 12px; border: 1px solid #FFb74D;">computer engineering</td>
+</tr>
+</tbody>
+</table>
+<h2>Table 2: Student Roll No. (Internal CSS)</h2>
+<!-- Table 2 using Internal CSS -->
+<table class="table-internal">
+<thead>
+<tr>
+<th>Name</th>
+<th>Roll No.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tejas</td>
+<td>205B066</td>
+</tr>
+<tr>
+<td>vaibhav</td>
+<td>205B042</td>
+</tr>
+</tbody>
+</table>
+<h2>Table 3: Department Details (External CSS)</h2>
+<!-- Table 3 using External CSS -->
+<table class="table-external">
+<thead>
+<tr>
+<th>Department</th>
+<th>No. of Students</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Computer Engineering</td>
+<td>250</td>
+</tr>
+<tr><td>computer engineering</td>
+<td>180</td>
+</tr>
+<tr>
+<td>Electrical Engineering</td>
+<td>120</td>
+</tr>
+<tr>
+<td>Mechanical Engineering</td>
+<td>150</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>
+Style.css :
+/* External CSS for the third table */
+.table-external {
+width: 60%;
+margin: 30px auto;
+border-collapse: collapse;
+font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+border-radius: 8px;
+overflow: hidden; /* Ensures rounded corners are applied around the table */
+box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+.table-external thead {
+background: linear-gradient(135deg, #2196F3, #1976D2);
+color: white;
+}
+.table-external th {
+font-size: 1.1em;
+padding: 14px 15px;
+text-align: center;
+letter-spacing: 0.5px;
+}
+.table-external td {
+padding: 12px 15px;
+text-align: center;
+border-bottom: 1px solid #e0e0e0;
+color: #424242;
+}
+.table-external tbody tr:nth-of-type(even) {
+background-color: #f8fbff;
+}
+.table-external tbody tr:nth-of-type(odd) {
+background-color: #ffffff;
+}.table-external tbody tr:hover {
+background-color: #e3f2fd;
+transform: translateY(-2px);
+transition: all 0.3s ease;
+box-shadow: 0 4px 8px rgba(33, 150, 243, 0.2);
+}
+}

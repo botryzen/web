@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Simple Calculator</title>
+<style>
+/* A completely different dark modern aesthetic */
+body {
+background: linear-gradient(135deg, #1f1c2c 0%, #928dab 100%);
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+margin: 0;
+}
+.calc-wrapper {
+background-color: #252836;
+padding: 30px;
+border-radius: 30px;
+box-shadow: 0px 15px 35px rgba(0, 0, 0, 0.4);
+width: 330px;
+}
+.screen {
+background-color: #1F1D2B;
+border-radius: 20px;
+padding: 25px 20px;
+margin-bottom: 30px;
+text-align: right;
+box-shadow: inset 0px 4px 6px rgba(0,0,0,0.3);
+}
+.history-text {
+color: #808191;
+font-size: 14px;
+min-height: 20px;
+margin-bottom: 8px;
+letter-spacing: 1px;
+}
+.main-output {
+color: #ffffff;
+font-size: 40px;
+font-weight: bold;
+overflow: hidden;
+text-overflow: ellipsis;
+white-space: nowrap;
+}
+.keypad {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+grid-gap: 16px;
+}
+button {
+border: none;
+outline: none;
+background-color: #2F3142;
+color: #E0E0E0;
+font-size: 22px;
+font-weight: 600;
+border-radius: 16px;
+padding: 20px 0;
+cursor: pointer;
+box-shadow: -3px -3px 8px rgba(255,255,255,0.03), 4px 4px 8px rgba(0,0,0,0.4);
+transition: transform 0.1s, box-shadow 0.1s;
+}
+button:active {
+transform: scale(0.95);
+box-shadow: inset -2px -2px 5px rgba(255,255,255,0.05), inset 3px 3px 6px rgba(0,0,0,0.5);
+}
+.btn-op {
+color: #FF7551;
+font-size: 26px;
+}
+.btn-clear, .btn-del {
+color: #FFACA6;
+}
+.btn-eq {
+background-color: #FF7551;
+color: #ffffff;
+grid-column: span 2;
+}
+.btn-eq:active {
+background-color: #e86443;
+}
+.span-two {
+grid-column: span 2;
+}
+</style>
+</head>
+<body>
+<div class="calc-wrapper">
+<div class="screen">
+<div class="history-text" id="hist"></div>
+<div class="main-output" id="output">0</div>
+</div>
+<div class="keypad">
+<button class="btn-clear span-two" onclick="resetCalc()">C</button>
+<button class="btn-del" onclick="removeDigit()">DEL</button>
+<button class="btn-op" onclick="setOperator('/')">÷</button>
+<button onclick="appendNum('7')">7</button>
+<button onclick="appendNum('8')">8</button>
+<button onclick="appendNum('9')">9</button>
+<button class="btn-op" onclick="setOperator('*')">×</button>
+<button onclick="appendNum('4')">4</button>
+<button onclick="appendNum('5')">5</button>
+<button onclick="appendNum('6')">6</button>
+<button class="btn-op" onclick="setOperator('-')">−</button>
+<button onclick="appendNum('1')">1</button>
+<button onclick="appendNum('2')">2</button>
+<button onclick="appendNum('3')">3</button>
+<button class="btn-op" onclick="setOperator('+')">+</button>
+<button onclick="appendNum('0')">0</button>
+<button onclick="appendDecimal()">.</button>
+<button class="btn-eq span-two" onclick="execCalculation()">=</button>
+</div>
+</div>
+<script>
+let mainDisplay = '0';
+let topDisplay = '';
+let currentOp = null;
+let lastValue = null;
+let calcFinished = false;
+let needsNewDigit = false;
+// Mathematical functions required by the assignment
+function doAddition(x, y) { return x + y; }
+function doSubtraction(x, y) { return x - y; }
+function doMultiplication(x, y) { return x * y; }
+function doDivision(x, y) {
+if (y === 0) return null; // Handle divide by zero
+return x / y;
+}
+// Switch case implementation required by the assignment
+function evaluateArithmetic(val1, op, val2) {
+switch (op) {
+case '+': return doAddition(val1, val2);
+case '-': return doSubtraction(val1, val2);
+case '*': return doMultiplication(val1, val2);
+case '/': return doDivision(val1, val2);
+default: return val2;
+}
+}
+function renderScreen() {
+document.getElementById('output').innerText = mainDisplay;
+document.getElementById('hist').innerText = topDisplay;
+}
+function appendNum(numStr) {
+if (calcFinished || needsNewDigit) {
+mainDisplay = numStr;
+calcFinished = false;
+needsNewDigit = false;
+} else {
+mainDisplay = mainDisplay === '0' ? numStr : mainDisplay + numStr;
+}
+renderScreen();
+}
+function appendDecimal() {
+if (needsNewDigit) {
+mainDisplay = '0.';
+needsNewDigit = false;
+} else if (!mainDisplay.includes('.')) {
+mainDisplay += '.';
+}
+renderScreen();
+}
+function setOperator(op) {
+calcFinished = false;
+const currentNumber = parseFloat(mainDisplay);
+if (lastValue !== null && currentOp && !needsNewDigit) {
+const calculatedResult = evaluateArithmetic(lastValue, currentOp, currentNumber);
+if (calculatedResult === null) {
+displayError(); return;
+}
+lastValue = calculatedResult;
+mainDisplay = formatDisplay(calculatedResult);
+} else {
+lastValue = currentNumber;
+}
+currentOp = op;
+needsNewDigit = true;
+topDisplay = formatDisplay(lastValue) + ' ' + renderOpSymbol(op);
+renderScreen();
+}
+function execCalculation() {
+if (lastValue === null || !currentOp) return;
+const currentNumber = parseFloat(mainDisplay);
+const calculatedResult = evaluateArithmetic(lastValue, currentOp, currentNumber);
+if (calculatedResult === null) {
+displayError(); return;
+}
+topDisplay = formatDisplay(lastValue) + ' ' + renderOpSymbol(currentOp) + ' ' + mainDisplay + ' =';
+mainDisplay = formatDisplay(calculatedResult);
+lastValue = null;
+currentOp = null;
+calcFinished = true;
+needsNewDigit = false;
+renderScreen();
+}
+function resetCalc() {
+mainDisplay = '0';
+topDisplay = '';
+currentOp = null;
+lastValue = null;
+calcFinished = false;
+needsNewDigit = false;
+renderScreen();
+}
+function removeDigit() {
+if (calcFinished || needsNewDigit) return;
+if (mainDisplay.length > 1) {
+mainDisplay = mainDisplay.substring(0, mainDisplay.length - 1);
+} else {
+mainDisplay = '0';
+}
+renderScreen();
+}
+function formatDisplay(num) {
+return parseFloat(num.toFixed(10)).toString();
+}
+function renderOpSymbol(op) {
+switch(op) {
+case '+': return '+';
+case '-': return '−';
+case '*': return '×';
+case '/': return '÷';
+default: return op;
+}
+}
+function displayError() {
+mainDisplay = 'Error';
+topDisplay = '';
+lastValue = null;
+currentOp = null;
+needsNewDigit = false;
+renderScreen();
+}
+</script>
+</body>
+</html>

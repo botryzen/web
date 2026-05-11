@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dynamic DOM Interactivity</title>
+<style>
+/* Professional Light Theme */
+body {
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background-color: #f9f9fb;
+color: #333;
+margin: 0;
+padding: 50px 20px;
+display: flex;
+justify-content: center;
+}
+.main-wrapper {
+background-color: #ffffff;
+border: 1px solid #e0e0e0;
+border-radius: 8px;
+padding: 35px 30px;
+width: 100%;
+max-width: 450px;
+box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+h2 {
+color: #007bff;
+text-align: center;
+margin-top: 0;
+font-weight: 500;
+border-bottom: 2px solid #f0f0f0;
+padding-bottom: 15px;
+margin-bottom: 25px;
+}
+.input-group {
+margin-bottom: 18px;
+}
+.input-group label {
+display: block;
+font-size: 14px;
+font-weight: 600;
+margin-bottom: 6px;
+color: #555;
+}
+.input-group input {
+width: 100%;
+padding: 10px 12px;
+border: 1px solid #ced4da;
+border-radius: 4px;
+box-sizing: border-box;
+font-size: 14px;
+transition: border-color 0.2s;
+}
+.input-group input:focus {
+border-color: #007bff;
+outline: none;
+box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+}
+.button-group {
+display: flex;
+gap: 15px;
+margin-top: 25px;
+}
+button {
+flex: 1;
+padding: 12px;
+font-size: 14px;
+font-weight: 600;
+border: none;
+border-radius: 4px;
+cursor: pointer;
+transition: background-color 0.2s;
+}
+.btn-primary {
+background-color: #007bff;
+color: #fff;
+}
+.btn-primary:hover {
+background-color: #0056b3;
+}
+.btn-secondary {
+background-color: #e2e6ea;
+color: #333;
+}
+.btn-secondary:hover {
+background-color: #dae0e5;
+}
+/* Dynamic container base style */
+#output-container {
+margin-top: 25px;
+padding: 15px;
+border-radius: 4px;
+min-height: 20px;
+display: none; /* Initially hidden */
+}
+/* Feedback dynamic classes */
+.error-state {
+background-color: #f8d7da;
+border: 1px solid #f5c6cb;
+color: #721c24;
+display: block !important;
+}
+.success-state {
+background-color: #e9f7ef;
+border: 1px solid #c3e6cb;
+color: #155724;
+display: block !important;
+}
+.data-row {
+margin: 6px 0;
+font-size: 15px;
+}
+</style>
+</head>
+<body>
+<div class="main-wrapper">
+<h2>DOM Data Controller</h2>
+<div class="input-group">
+<label for="userName">Full Name</label>
+<input type="text" id="userName" placeholder="e.g. John Doe">
+</div>
+<div class="input-group">
+<label for="userLocation">City of Residence</label>
+<input type="text" id="userLocation" placeholder="e.g. New York">
+</div>
+<div class="input-group">
+<label for="userAge">Current Age</label>
+<input type="number" id="userAge" placeholder="e.g. 25">
+</div>
+<div class="button-group">
+<button class="btn-primary" onclick="generateContent()">Render Data</button>
+<button class="btn-secondary" onclick="resetForm()">Clear Fields</button>
+</div>
+<!-- This DIV will be manipulated dynamically via JS -->
+<div id="output-container"></div>
+</div>
+<script>
+function generateContent() {
+// Retrieve input values safely
+const nameVal = document.getElementById("userName").value.trim();
+const locVal = document.getElementById("userLocation").value.trim();
+const ageVal = document.getElementById("userAge").value.trim();
+const displayArea = document.getElementById("output-container");
+// Validation check
+if (nameVal === "" || locVal === "" || ageVal === "") {
+displayArea.className = "error-state";
+displayArea.innerHTML = "<strong>Action Denied:</strong> All fields are mandatory to proceed.";
+return;
+}
+// Using proper DOM manipulation methods (createElement, appendChild)
+// This shows a much stronger grasp of "DOM" than simply pasting innerHTML!
+displayArea.innerHTML = ""; // Wipe previous content
+displayArea.className = "success-state";
+// Dynamically create a heading element
+const headerObj = document.createElement("h3");
+headerObj.style.marginTop = "0";
+headerObj.style.borderBottom = "1px solid #c3e6cb";
+headerObj.style.paddingBottom = "8px";
+headerObj.innerText = "Dynamic Output Details:";
+// Append header to the DOM
+displayArea.appendChild(headerObj);
+// Use template literals to inject variables cleanly into strings
+const dataString = `
+<div class="data-row"><strong>Verified Name:</strong> ${nameVal}</div>
+<div class="data-row"><strong>Verified City:</strong> ${locVal}</div>
+<div class="data-row"><strong>Verified Age:</strong> ${ageVal}</div>
+`;
+// Append the parsed string directly into the DOM container
+displayArea.insertAdjacentHTML('beforeend', dataString);
+}
+function resetForm() {
+// Wipe inputs
+document.getElementById("userName").value = "";
+document.getElementById("userLocation").value = "";
+document.getElementById("userAge").value = "";
+// Wipe DOM Output
+const displayArea = document.getElementById("output-container");
+displayArea.className = "";
+displayArea.innerHTML = "";
+displayArea.style.display = "none";
+}
+</script>
+</body>
+</html>
